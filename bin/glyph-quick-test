@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# D
+D="${XDG_DATA_HOME:-$HOME/.local/share}/plasma/plasmoids/org.glyph.quick"
+[ -f "$D/metadata.json" ] && echo "[ok] instalado en $D" || { echo "[!!] NO instalado: copia el zip y ejecuta ./install.sh --update"; exit 1; }
+fc-list 2>/dev/null | grep -qi "JetBrainsMono.*\(Nerd\|NF\)" && echo "[ok] fuente de iconos JetBrainsMono Nerd Font" || echo "[!!] falta JetBrainsMono Nerd Font (iconos como cuadros): pon el .ttf en glyph-plasma/share/fonts/ y ejecuta ./install.sh --update (ver PON-AQUI-LA-FUENTE-DE-ICONOS.txt)"
+echo "--- backend (lo que ve el widget) ---"
+sh "$D/contents/code/quick.sh" poll
+echo "--- errores de Plasma ---"
+journalctl --user -b --no-pager 2>/dev/null | grep -i -E 'glyph-quick|org\.glyph\.quick|QuickPanel' | tail -15
+[ -f "$HOME/glyph-quick.log" ] && { echo "--- ~/glyph-quick.log ---"; tail -15 "$HOME/glyph-quick.log"; }
+echo "Si algo falla, mandame esta salida completa."

@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# A
+set -u
+
+TAB=$'\t'
+KW=$(command -v kwriteconfig6 || command -v kwriteconfig5 || true)
+QD=$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)
+
+TABLE=$(cat <<'EOF'
+Lanzador (tocar Super)|Super|Meta|nativo: Plasma abre el widget que declara launchermenu (Glyph Launcher)
+Cerrar ventana|Super+Q|Meta+Shift+Q (y Alt+F4)|Meta+Q ya es "cambiar de actividad" en KDE
+Navegador|Super+W|Meta+B|Meta+W ya es Vista general en KDE
+Terminal|Super+T|Meta+Return (y Ctrl+Alt+T)|Meta+T ya es "editar mosaicos" en KDE
+Archivos|Super+E|Meta+E|igual
+Pantalla completa|Super+F|Meta+F|igual
+Maximizar con bordes|Super+Alt+F|Meta+Alt+F|igual
+Fijar ventana encima|Super+Shift+P|Meta+Shift+P|igual
+Ir al escritorio 1..6|Super+1..6|Meta+Ctrl+1..6|Meta+1..9 ya activa las apps del panel de tareas en KDE
+Mover ventana al escritorio 1..6|Super+Alt+1..6|Meta+Alt+1..6|igual
+Escritorio anterior/siguiente|Ctrl+Super+Izq/Der|Meta+Ctrl+Izq/Der|igual (ya es de KDE)
+Mover ventana al escritorio ant./sig.|Super+Alt+RePág/AvPág|Meta+Alt+RePág/AvPág|igual
+Cambiar de ventana|Alt+Tab|Alt+Tab|igual (ya es de KDE)
+Portapapeles|Super+V|Meta+V|igual (ya es de KDE)
+Emojis y símbolos|Super+.|Meta+.|igual (ya es de KDE)
+Bloquear|Super+L|Meta+L|igual (ya es de KDE)
+Menú de energía|Super+Esc|Meta+Esc|Glyph Power (Ctrl+Alt+Supr sigue siendo el de KDE)
+Ajustes rápidos (Glyph Quick)|Super+A|Meta+A|panel propio Glyph Quick
+Portapapeles (Glyph Clip)|Super+V|Meta+V|Glyph Clip usa Klipper; se libera el Meta+V del menú de Klipper
+Barra de capturas (Glyph Shot)|Print (barra)|Meta+Print|Print sigue siendo Spectacle directo
+Fondos (Glyph Walls)|Super+Shift+W|Meta+Z|Glyph Walls; imágenes en ~/Wallpapers
+Deck (panel de abajo)|Super+Space|Meta+Space|Glyph Deck; también al acercar el ratón al borde de abajo
+Ajustes|Super+I|Meta+I|igual
+Captura|Print|Print|Spectacle
+Captura de región|Super+Shift+S|Meta+Shift+S (y Meta+Shift+Print)|Spectacle
+Monitor del sistema|Ctrl+Shift+Esc|Ctrl+Shift+Esc|igual
+Mover/redimensionar con ratón|Super+Z / Super+X|Meta+arrastrar (izq. mueve, der. redimensiona)|ajuste de KWin
+EOF
+)
+
+if [ "${1:-}" = "list" ]; then
+    printf '%-38s %-26s %-40s %s\n' "ACCIÓN" "ORIGINAL (Hyprland)" "PLASMA" "NOTA"
+    printf '%s\n' "$TABLE" | while IFS='|' read -r a o p n; do printf '%-38s %-26s %-40s %s\n' "$a" "$o" "$p" "$n"; done
+    exit 0
+fi
+[ "${1:-}" = "apply" ] || { echo "uso: $0 apply | list"; exit 1; }
+[ -n "$KW" ] || { echo "no encuentro kwriteconfig6 (paquete kconfig / kde-cli-tools)"; exit 1; }
+
+kg() {
+    local args=() key val
+    while [ "$1" != "--" ]; do args+=(--group "$1"); shift; done
+    shift; key=$1; val=$2
+    "$KW" --file kglobalshortcutsrc "${args[@]}" --key "$key" "$val"
+}
+kwin() { kg kwin -- "$1" "$2,none,$3"; }
+svc()  { kg services "$1" -- _launch "$2,none,$3"; }
+
+# K
+kwin "Window Close"              "Alt+F4${TAB}Meta+Shift+Q"  "Close Window"
+kwin "Window Fullscreen"         "Meta+F"                    "Make Window Fullscreen"
+kwin "Window Maximize"           "Meta+PgUp${TAB}Meta+Alt+F" "Maximize Window"
+kwin "Window Above Other Windows" "Meta+Shift+P"             "Keep Window Above Others"
+for n in 1 2 3 4 5 6; do
+    kwin "Switch to Desktop $n"  "Ctrl+F$n"                  "Switch to Desktop $n"
+    kwin "Window to Desktop $n"  ""                          "Window to Desktop $n"
+done
+kwin "Window One Desktop to the Left"  "Meta+Alt+PgUp"       "Window One Desktop to the Left"
+kwin "Window One Desktop to the Right" "Meta+Alt+PgDown"     "Window One Desktop to the Right"
+
+# A
+svc "org.kde.konsole.desktop"           "Ctrl+Alt+T${TAB}Meta+Return" "Konsole"
+svc "org.kde.dolphin.desktop"           "Meta+E"                      "Dolphin"
+svc "org.kde.systemsettings.desktop"    "Meta+I"                      "System Settings"
+svc "org.kde.plasma-systemmonitor.desktop" "Ctrl+Shift+Esc"           "System Monitor"
+kg services "org.kde.spectacle.desktop" -- _launch "Print,none,Spectacle"
+kg services "org.kde.spectacle.desktop" -- RectangularRegionScreenShot "Meta+Shift+Print${TAB}Meta+Shift+S,none,Capture Rectangular Region"
+browser=$(xdg-settings get default-web-browser 2>/dev/null)
+[ -n "$browser" ] && svc "$browser" "Meta+B" "Web browser"
+
+kg plasmashell -- show-on-mouse-pos "none,Meta+V,Show Clipboard Items at Mouse Position"
+
+# M
+"$KW" --file kwinrc --group MouseBindings --key CommandAllKey Meta
+"$KW" --file kwinrc --group MouseBindings --key CommandAll1 Move
+"$KW" --file kwinrc --group MouseBindings --key CommandAll3 Resize
+
+# E
+"$KW" --file kwinrc --group Desktops --key Number 6
+"$KW" --file kwinrc --group Desktops --key Rows 1
+
+# R
+[ -n "$QD" ] && "$QD" org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+echo "Atajos escritos. Los de KDE (cerrar, terminal, navegador...) se activan al cerrar sesión y volver a entrar."

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# L
+BIN="$HOME/.local/bin"
+QMLF="${XDG_DATA_HOME:-$HOME/.local/share}/glyph/login-configurate/LoginConfigurate.qml"
+
+classic() { exec "$BIN/login-configurate-classic" "$@"; }
+
+[ -f "$QMLF" ] && [ -x "$BIN/login-configurate-apply" ] || classic "$@"
+
+Q=""
+for c in qml6 qml-qt6 qml; do command -v "$c" >/dev/null 2>&1 && { Q=$(command -v "$c"); break; }; done
+if [ -z "$Q" ]; then
+    for c in /usr/lib/qt6/bin/qml /usr/lib64/qt6/bin/qml /usr/lib/x86_64-linux-gnu/qt6/bin/qml /usr/lib/aarch64-linux-gnu/qt6/bin/qml /usr/libexec/qt6/qml; do
+        [ -x "$c" ] && { Q=$c; break; }
+    done
+fi
+[ -n "$Q" ] || classic "$@"
+
+LOG="$HOME/.cache/login-configurate.log"
+mkdir -p "$HOME/.cache"
+QT_QUICK_CONTROLS_STYLE=Basic QML_XHR_ALLOW_FILE_READ=1 "$Q" "$QMLF" 2>"$LOG"
+rc=$?
+if [ $rc -ne 0 ]; then
+    echo "login-configurate: la interfaz moderna no arranco (detalle en $LOG); abro la clasica" >&2
+    classic "$@"
+fi
+exit 0

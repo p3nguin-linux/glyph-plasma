@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# P
+KW=$(command -v kwriteconfig6); KR=$(command -v kreadconfig6)
+$KW --file kdeglobals --group KDE --key LookAndFeelPackage org.glyph.desktop
+$KW --file kscreenlockerrc --group Greeter --key Theme org.glyph.desktop
+$KW --file kscreenlockerrc --group Daemon --key LockOnResume true
+echo "tema de bloqueo: $($KR --file kscreenlockerrc --group Greeter --key Theme) | LockOnResume: $($KR --file kscreenlockerrc --group Daemon --key LockOnResume)"
+[ "${1:-}" = real ] && { loginctl lock-session; exit 0; }
+G=""
+for g in /usr/libexec/kscreenlocker_greet /usr/lib/kscreenlocker_greet /usr/lib64/kscreenlocker_greet /usr/lib/x86_64-linux-gnu/libexec/kscreenlocker_greet; do [ -x "$g" ] && G=$g && break; done
+[ -z "$G" ] && G=$(find /usr -name kscreenlocker_greet -type f 2>/dev/null | head -1)
+[ -z "$G" ] && { echo "no encuentro kscreenlocker_greet"; exit 1; }
+timeout 8 "$G" --testing > "$HOME/glyph-lock-log.txt" 2>&1
+echo "--- lo que dijo el bloqueo (glyph-lock / errores) ---"
+grep -i -E "glyph-lock|error|warn|not defined|failed|cannot|unavailable" "$HOME/glyph-lock-log.txt" | head -25
+echo "(registro completo en ~/glyph-lock-log.txt)"

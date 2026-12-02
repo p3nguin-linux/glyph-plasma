@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# A
+RUN="${XDG_RUNTIME_DIR:-/tmp}"
+F="$RUN/glyph-osd.json"
+QMLF="${XDG_DATA_HOME:-$HOME/.local/share}/glyph/osd/glyph-osd.qml"
+[ -f "$QMLF" ] || { echo "falta $QMLF"; exit 1; }
+HOST="${XDG_DATA_HOME:-$HOME/.local/share}/glyph/osd/glyph-osd-host"
+Q=""
+for c in qml6 qml-qt6 qml; do command -v "$c" >/dev/null 2>&1 && { Q=$(command -v "$c"); break; }; done
+if [ -z "$Q" ]; then
+    for c in /usr/lib/qt6/bin/qml /usr/lib64/qt6/bin/qml /usr/lib/x86_64-linux-gnu/qt6/bin/qml /usr/lib/aarch64-linux-gnu/qt6/bin/qml /usr/libexec/qt6/qml; do [ -x "$c" ] && { Q=$c; break; }; done
+fi
+[ -n "$Q" ] || { echo "no encuentro qml de Qt 6 (paquete qt6-declarative / qt6-qtdeclarative)"; exit 1; }
+command -v dbus-monitor >/dev/null || { echo "falta dbus-monitor (paquete dbus)"; exit 1; }
+
+exec 9>"$RUN/glyph-osd.lock"
+flock -n 9 || exit 0
+echo $$ > "$RUN/glyph-osd.pid"
+trap 'kill $(jobs -p) 2>/dev/null; pkill -f "glyph/osd/glyph-osd.qml" 2>/dev/null; pkill -f "glyph/osd/glyph-osd-host" 2>/dev/null; rm -f "$RUN/glyph-osd.pid"' EXIT
+echo '{"seq":0,"kind":"none","icon":"","value":0,"max":100,"text":""}' > "$F"
+
+( while true; do QML_XHR_ALLOW_FILE_READ=1 "$Q" "$QMLF" -- "$F" >/dev/null 2>&1 9>&-; sleep 2; done ) 9>&- &
+if [ -x "$HOST" ]; then
+    mkdir -p "$HOME/.cache"
+    ( while true; do QML_XHR_ALLOW_FILE_READ=1 "$HOST" "$QMLF" "$F" >/dev/null 2>"$HOME/.cache/glyph-osd-host.log" 9>&-; sleep 3; done ) 9>&- &
+fi
+
+dbus-monitor --session "type='signal',interface='org.kde.osdService'" 2>/dev/null 9>&- | awk -v out="$F" '
+function esc(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return s }
+function emit(   tmp) {
+    seq++; tmp = out ".tmp"
+    if (k == "progress") printf("{\"seq\":%d,\"kind\":\"progress\",\"icon\":\"%s\",\"value\":%d,\"max\":%d,\"text\":\"%s\"}\n", seq, esc(v[0]), v[1], (v[2] > 0 ? v[2] : 100), esc(v[3])) > tmp
+    else printf("{\"seq\":%d,\"kind\":\"text\",\"icon\":\"%s\",\"value\":0,\"max\":100,\"text\":\"%s\"}\n", seq, esc(v[0]), esc(v[1])) > tmp
+    close(tmp); system("mv -f \"" tmp "\" \"" out "\""); k = ""
+}
+BEGIN { srand(); seq = int(rand() * 1000000000) + 1 }
+/member=osdProgress/ { k = "progress"; n = 0; need = 4; next }
+/member=osdText/     { k = "text"; n = 0; need = 2; next }
+/^(signal|method call|method return|error)/ { k = ""; next }
+k != "" && /^[ \t]+string "/ { s = $0; sub(/^[ \t]+string "/, "", s); sub(/"$/, "", s); v[n++] = s; if (n == need) emit(); next }
+k != "" && /^[ \t]+int32 /   { v[n++] = $2 + 0; if (n == need) emit(); next }
+'

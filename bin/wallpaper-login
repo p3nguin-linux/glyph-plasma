@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# C
+exec "$HOME/.local/bin/login-configurate" "$@"

@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# L
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+LK="$DATA/plasma/look-and-feel/org.glyph.desktop/contents/lockscreen"
+STATE="$CONF/glyph-login.conf"
+T=/usr/share/sddm/themes/glyph
+
+IMG="" DOTS=1 GRID=1 ORB=1 STYLE=1
+[ -f "$STATE" ] && . "$STATE"
+[ -n "$IMG" ] && [ ! -f "$IMG" ] && IMG=""
+
+command -v kdialog >/dev/null || { echo "Wallpaper Login necesita kdialog (paquete kdialog)"; exit 1; }
+TITLE="Login Configurate"
+b() { [ "$1" = 1 ] && echo true || echo false; }
+
+save() { printf 'IMG=%q\nDOTS=%s\nGRID=%s\nORB=%s\nSTYLE=%s\n' "$IMG" "$DOTS" "$GRID" "$ORB" "$STYLE" > "$STATE"; }
+
+apply() {
+    local has=false; [ -n "$IMG" ] && has=true
+    # P
+    mkdir -p "$LK"
+    if [ -n "$IMG" ]; then cp -f "$IMG" "$LK/login-bg"; else rm -f "$LK/login-bg"; fi
+    cat > "$LK/LoginConfig.qml" <<QML
+import QtQuick
+
+Item {
+    readonly property string style: "$STYLE"
+    readonly property bool image: $has
+    readonly property bool dots: $(b $DOTS)
+    readonly property bool grid: $(b $GRID)
+    readonly property bool orb: $(b $ORB)
+}
+QML
+    # I
+    if [ -d "$T" ]; then
+        local tmp; tmp=$(mktemp -d); chmod 755 "$tmp"
+        [ -n "$IMG" ] && cp -f "$IMG" "$tmp/login-bg"
+        {
+            echo "[General]"
+            [ -n "$IMG" ] && echo "background=login-bg" || echo "background="
+            echo "style=$STYLE"
+            echo "dots=$(b $DOTS)"
+            echo "showGrid=$(b $GRID)"
+            echo "showOrb=$(b $ORB)"
+        } > "$tmp/theme.conf.user"
+        chmod 644 "$tmp"/*
+        local cmd="rm -f $T/login-bg; [ -f $tmp/login-bg ] && cp -f $tmp/login-bg $T/login-bg; cp -f $tmp/theme.conf.user $T/theme.conf.user; chmod a+r $T/login-bg $T/theme.conf.user 2>/dev/null; exit 0"
+        if command -v pkexec >/dev/null; then pkexec sh -c "$cmd"; else sudo sh -c "$cmd"; fi
+        local rc=$?
+        rm -rf "$tmp"
+        [ $rc -eq 0 ] || { kdialog --title "$TITLE" --error "No se pudo actualizar el inicio de sesión (SDDM). La pantalla de bloqueo sí se actualizó."; return; }
+    fi
+    kdialog --title "$TITLE" --passivepopup "Listo: inicio de sesión y bloqueo actualizados" 4
+}
+
+greeter() {
+    for g in /usr/libexec/kscreenlocker_greet /usr/lib/kscreenlocker_greet /usr/lib64/kscreenlocker_greet /usr/lib/x86_64-linux-gnu/libexec/kscreenlocker_greet; do
+        [ -x "$g" ] && { echo "$g"; return; }
+    done
+    find /usr -name kscreenlocker_greet -type f 2>/dev/null | head -1
+}
+
+while true; do
+    choice=$(kdialog --title "$TITLE" --menu "Estilo y fondo del inicio de sesión y de la pantalla de bloqueo\n\nImagen actual: ${IMG:-ninguna (rejilla y esfera)}" \
+        look "Estilo: $([ "$STYLE" = 2 ] && echo "nuevo" || echo "clásico")…" \
+        image "Elegir imagen…" \
+        style "Ajustes: puntos, rejilla, esfera" \
+        clear "Quitar imagen" \
+        test "Probar la pantalla de bloqueo" \
+        diag "Diagnóstico: ¿por qué el bloqueo no usa Glyph?") || exit 0
+    case "$choice" in
+        look)
+            s=$(kdialog --title "$TITLE" --radiolist "Estilo del inicio de sesión y del bloqueo" \
+                1 "Estilo clásico" $([ "$STYLE" = 1 ] && echo on || echo off) \
+                2 "Estilo nuevo" $([ "$STYLE" = 2 ] && echo on || echo off)) || continue
+            STYLE="$s"; save; apply ;;
+        image)
+            f=$(kdialog --title "$TITLE" --getopenfilename "$HOME" "image/png image/jpeg image/webp image/gif image/bmp|Imágenes") || continue
+            [ -f "$f" ] || continue
+            IMG="$f"; save; apply ;;
+        style)
+            out=$(kdialog --title "$TITLE" --separate-output --checklist "Ajustes del fondo" \
+                dots "Imagen como matriz de puntos (estilo Glyph)" $([ "$DOTS" = 1 ] && echo on || echo off) \
+                grid "Rejilla de puntos (sin imagen)" $([ "$GRID" = 1 ] && echo on || echo off) \
+                orb "Esfera de semitono (sin imagen)" $([ "$ORB" = 1 ] && echo on || echo off)) || continue
+            DOTS=0 GRID=0 ORB=0
+            for k in $out; do case "$k" in dots) DOTS=1;; grid) GRID=1;; orb) ORB=1;; esac; done
+            save; apply ;;
+        clear) IMG=""; save; apply ;;
+        test)
+            g=$(greeter)
+            if [ -n "$g" ]; then "$g" --testing; else kdialog --title "$TITLE" --error "No encuentro kscreenlocker_greet."; fi ;;
+        diag)
+            log=$(mktemp)
+            {
+                echo "== Configuración =="
+                echo "LookAndFeelPackage: $(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)"
+                echo "kscreenlockerrc Greeter/Theme: $(kreadconfig6 --file kscreenlockerrc --group Greeter --key Theme 2>/dev/null)"
+                echo "Archivo del bloqueo: $( [ -f "$LK/LockScreen.qml" ] && echo ok || echo FALTA )"
+                echo
+                echo "== Registro del bloqueo real (esta sesión) =="
+                journalctl --user -b --no-pager 2>/dev/null | grep -i -E "kscreenlocker_greet|glyph-lock|LockScreen\.qml" | tail -40
+                echo
+                echo "== Prueba en ventana (6 s) =="
+                g=$(greeter)
+                [ -n "$g" ] && timeout 6 "$g" --testing 2>&1 | tail -40
+            } > "$log" 2>&1
+            kdialog --title "$TITLE" --textbox "$log" 760 520
+            rm -f "$log" ;;
+    esac
+done

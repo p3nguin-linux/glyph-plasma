@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# D
+D="${XDG_DATA_HOME:-$HOME/.local/share}"
+echo "== Plasma: $(plasmashell --version 2>&1)"
+echo "== Qt: $(qmake6 --version 2>/dev/null | tail -1 || echo 'qmake6 no disponible')"
+echo "== Paquetes de Glyph instalados:"
+ls -d "$D"/plasma/plasmoids/org.glyph.* "$D"/plasma/wallpapers/org.glyph.* "$D"/plasma/look-and-feel/org.glyph.* "$D"/plasma/desktoptheme/glyph "$D"/kwin/scripts/glyphdesktops "$D"/kwin/scripts/glyphdock 2>&1 | sed 's|^|   |'
+echo "== Fuentes (Doto / Space): $(fc-list | grep -ciE 'doto|space (mono|grotesk)') encontradas"
+echo "== Scripts de KWin activos: desktops=$(kreadconfig6 --file kwinrc --group Plugins --key glyphdesktopsEnabled 2>/dev/null) dock=$(kreadconfig6 --file kwinrc --group Plugins --key glyphdockEnabled 2>/dev/null)"
+echo "== Tema de iconos: $(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)"
+echo "== Errores recientes (glyph / qml):"
+journalctl --user -b --no-pager 2>/dev/null | grep -iE 'glyph|org\.glyph' | tail -40
+echo "== Para añadir widgets a mano: clic derecho en el panel > Añadir widgets > busca 'Glyph'"

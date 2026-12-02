@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# I
+set -u
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+SRC="$DATA/plasma/look-and-feel/org.glyph.desktop"
+DST=/usr/share/plasma/look-and-feel/org.glyph.desktop
+KW=$(command -v kwriteconfig6); KR=$(command -v kreadconfig6)
+say() { printf '\e[38;2;215;25;33m●\e[0m %s\n' "$*"; }
+
+[ -f "$SRC/contents/lockscreen/LockScreen.qml" ] || { echo "falta $SRC: corre antes ./install.sh --update"; exit 1; }
+grep -q GlyphLockLite "$SRC/contents/lockscreen/LockScreen.qml" || { echo "LockScreen.qml instalado es el viejo: corre ./install.sh --update"; exit 1; }
+
+say "1/4 copiando el tema a $DST (sudo)"
+sudo rm -rf "$DST" && sudo mkdir -p "$DST" && sudo cp -a "$SRC/." "$DST/" || { echo "no pude copiar"; exit 1; }
+L="$DST/contents/lockscreen"
+for f in LoginConfig.qml login-bg; do
+    sudo rm -f "$L/$f"
+    [ -e "$SRC/contents/lockscreen/$f" ] && sudo ln -s "$SRC/contents/lockscreen/$f" "$L/$f"
+done
+sudo chown -R root:root "$DST"; sudo chmod -R a+rX "$DST"
+chmod a+x "$HOME" "$DATA" 2>/dev/null
+
+say "2/4 configuración"
+$KW --file kdeglobals --group KDE --key LookAndFeelPackage org.glyph.desktop
+$KW --file kscreenlockerrc --group Greeter --key Theme org.glyph.desktop
+$KW --file kscreenlockerrc --group Daemon --key LockOnResume true
+echo "   LookAndFeelPackage=$($KR --file kdeglobals --group KDE --key LookAndFeelPackage)  Theme=$($KR --file kscreenlockerrc --group Greeter --key Theme)"
+
+say "3/4 prueba del bloqueo (8 s, no bloquea de verdad)"
+G=""
+for g in /usr/libexec/kscreenlocker_greet /usr/lib/kscreenlocker_greet /usr/lib64/kscreenlocker_greet /usr/lib/x86_64-linux-gnu/libexec/kscreenlocker_greet; do [ -x "$g" ] && G=$g && break; done
+[ -z "$G" ] && G=$(find /usr -name kscreenlocker_greet -type f 2>/dev/null | head -1)
+timeout 8 "$G" --testing > "$HOME/glyph-lock-log.txt" 2>&1
+grep -i -E "glyph-lock|error|warn|not defined|failed|cannot|unavailable|lockscreen|LookAndFeel|theme" "$HOME/glyph-lock-log.txt" | head -20
+
+say "4/4 lo que Plasma registró del bloqueo en esta sesión"
+journalctl --user -b --no-pager 2>/dev/null | grep -i -E "kscreenlocker_greet|glyph-lock|LockScreen\.qml|lookandfeel" | tail -15
+echo
+echo "Ahora prueba de verdad:  bash bin/glyph-lock real   (o suspende y abre la tapa)."
+echo "Si sigue saliendo el de Manjaro, copia aquí la salida completa de este script."
