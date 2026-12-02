@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Application Launchers",
+    "Description": "La marca (anillo de 16 puntos) y el lanzador de Glyph: apps, ejecutar, ventanas y calculadora.",
+    "Icon": "start-here-kde",
+    "Id": "org.glyph.launcher",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Launcher",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml",
+  "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

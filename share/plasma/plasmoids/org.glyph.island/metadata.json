@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "System Information",
+    "Description": "La isla de notificaciones del original: tarjetas arriba al centro que caen como pastilla y se expanden. Sustituye al aviso emergente de Plasma.",
+    "Icon": "notifications",
+    "Id": "org.glyph.island",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Island",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

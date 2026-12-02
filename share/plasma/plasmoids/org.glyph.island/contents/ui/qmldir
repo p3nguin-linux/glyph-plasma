@@ -1,0 +1,6 @@
+singleton Glyph 1.0 Glyph.qml
+Lb 1.0 Lb.qml
+Icon 1.0 Icon.qml
+Dm 1.0 Dm.qml
+IslandBackend 1.0 IslandBackend.qml
+IslandWindow 1.0 IslandWindow.qml

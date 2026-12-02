@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Date and Time",
+    "Description": "Reloj Doto, saludo, baldosas (calendario, CPU, RAM, gatito) y rejilla de puntos. Pantalla de inicio de Glyph.",
+    "Icon": "preferences-system-time",
+    "Id": "org.glyph.home",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Home",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}
