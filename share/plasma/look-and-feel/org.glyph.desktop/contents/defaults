@@ -1,0 +1,21 @@
+[kdeglobals][General]
+ColorScheme=Glyph
+font=Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Space Grotesk,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Space Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[plasmarc][Theme]
+name=glyph
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__Glyph
+
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=org.glyph.desktop

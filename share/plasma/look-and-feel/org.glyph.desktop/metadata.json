@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Description": "Negro, puntos blancos, un solo rojo. Tema global de Glyph para KDE Plasma 6.",
+    "Id": "org.glyph.desktop",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-APIVersion": "2"
+}

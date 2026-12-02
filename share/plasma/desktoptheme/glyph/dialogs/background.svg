@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color:#0e0e0e; }
+      .ColorScheme-Text { color:#f2f2f2; }
+    </style>
+  </defs>
+  <g id="group">
+  <rect id="center" x="32" y="32" width="32" height="32" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect id="top" x="32" y="0" width="32" height="32" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="32" y="0" width="32" height="1" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="bottom" x="32" y="64" width="32" height="32" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="32" y="95" width="32" height="1" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="left" x="0" y="32" width="32" height="32" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="0" y="32" width="1" height="32" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="right" x="64" y="32" width="32" height="32" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="95" y="32" width="1" height="32" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <g id="topleft">
+    <path d="M 32,0 A 32,32 0 0 0 0,32 L 32,32 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 32,0.5 A 31.5,31.5 0 0 0 0.5,32" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="topright">
+    <path d="M 64,0 A 32,32 0 0 1 96,32 L 64,32 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 64,0.5 A 31.5,31.5 0 0 1 95.5,32" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="bottomleft">
+    <path d="M 0,64 A 32,32 0 0 0 32,96 L 32,64 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 0.5,64 A 31.5,31.5 0 0 0 32,95.5" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="bottomright">
+    <path d="M 96,64 A 32,32 0 0 1 64,96 L 64,64 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 95.5,64 A 31.5,31.5 0 0 1 64,95.5" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <rect id="hint-top-margin" x="0" y="0" width="1" height="14" style="fill:none"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="1" height="14" style="fill:none"/>
+  <rect id="hint-left-margin" x="0" y="0" width="14" height="1" style="fill:none"/>
+  <rect id="hint-right-margin" x="0" y="0" width="14" height="1" style="fill:none"/>
+  </g>
+</svg>

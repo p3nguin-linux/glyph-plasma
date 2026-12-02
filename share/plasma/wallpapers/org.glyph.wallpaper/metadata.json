@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Description": "Rejilla de puntos y esfera de semitono que respira. Fondo de Glyph.",
+    "Icon": "preferences-desktop-wallpaper",
+    "Id": "org.glyph.wallpaper",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

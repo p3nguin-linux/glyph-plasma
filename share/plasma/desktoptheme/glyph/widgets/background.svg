@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color:#0e0e0e; }
+      .ColorScheme-Text { color:#f2f2f2; }
+    </style>
+  </defs>
+  <g id="group">
+  <rect id="center" x="40" y="40" width="40" height="40" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect id="top" x="40" y="0" width="40" height="40" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="40" y="0" width="40" height="1" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="bottom" x="40" y="80" width="40" height="40" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="40" y="119" width="40" height="1" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="left" x="0" y="40" width="40" height="40" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="0" y="40" width="1" height="40" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <rect id="right" x="80" y="40" width="40" height="40" class="ColorScheme-Background" style="fill:currentColor"/>
+  <rect x="119" y="40" width="1" height="40" class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.12"/>
+  <g id="topleft">
+    <path d="M 40,0 A 40,40 0 0 0 0,40 L 40,40 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 40,0.5 A 39.5,39.5 0 0 0 0.5,40" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="topright">
+    <path d="M 80,0 A 40,40 0 0 1 120,40 L 80,40 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 80,0.5 A 39.5,39.5 0 0 1 119.5,40" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="bottomleft">
+    <path d="M 0,80 A 40,40 0 0 0 40,120 L 40,80 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 0.5,80 A 39.5,39.5 0 0 0 40,119.5" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <g id="bottomright">
+    <path d="M 120,80 A 40,40 0 0 1 80,120 L 80,80 Z" class="ColorScheme-Background" style="fill:currentColor"/>
+    <path d="M 119.5,80 A 39.5,39.5 0 0 1 80,119.5" class="ColorScheme-Text" style="fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:0.12"/>
+  </g>
+  <rect id="hint-top-margin" x="0" y="0" width="1" height="16" style="fill:none"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="1" height="16" style="fill:none"/>
+  <rect id="hint-left-margin" x="0" y="0" width="16" height="1" style="fill:none"/>
+  <rect id="hint-right-margin" x="0" y="0" width="16" height="1" style="fill:none"/>
+  </g>
+</svg>

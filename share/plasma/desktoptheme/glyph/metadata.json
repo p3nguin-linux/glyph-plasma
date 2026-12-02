@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "glyph",
+    "Name": "Glyph",
+    "Description": "Negro, puntos blancos, un solo rojo. Estilo de Plasma para Glyph.",
+    "Authors": [
+      {
+        "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)"
+      }
+    ],
+    "License": "GPL-3.0-or-later",
+    "Version": "1.0",
+    "Website": ""
+  }
+}
