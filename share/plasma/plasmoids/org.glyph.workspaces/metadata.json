@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Windows and Tasks",
+    "Description": "Escritorios virtuales como puntos: el actual se estira en píldora blanca.",
+    "Icon": "view-pages-overview",
+    "Id": "org.glyph.workspaces",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Workspaces",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

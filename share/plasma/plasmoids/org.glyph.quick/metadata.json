@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "System Information",
+    "Description": "Ajustes rápidos de Glyph: Wi-Fi, Bluetooth, mosaicos, volumen, brillo, perfil de energía, reproductor y notificaciones. Panel propio a la izquierda, junto a la barra.",
+    "Icon": "network-wireless",
+    "Id": "org.glyph.quick",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Quick",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

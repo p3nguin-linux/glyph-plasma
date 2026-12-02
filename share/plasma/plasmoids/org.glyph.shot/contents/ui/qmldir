@@ -1,0 +1,5 @@
+singleton Glyph 1.0 Glyph.qml
+Num 1.0 Num.qml
+Lb 1.0 Lb.qml
+Exec 1.0 Exec.qml
+ShotWindow 1.0 ShotWindow.qml

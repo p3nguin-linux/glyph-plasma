@@ -1,0 +1,8 @@
+singleton Glyph 1.0 Glyph.qml
+Num 1.0 Num.qml
+Lb 1.0 Lb.qml
+Exec 1.0 Exec.qml
+Ring 1.0 Ring.qml
+Dm 1.0 Dm.qml
+Wall 1.0 Wall.qml
+WallsWindow 1.0 WallsWindow.qml

@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Utilities",
+    "Description": "Fondos de pantalla como puntos: el selector del original (Walls). Lee ~/Wallpapers. Meta+Z.",
+    "Icon": "preferences-desktop-wallpaper",
+    "Id": "org.glyph.walls",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Walls",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

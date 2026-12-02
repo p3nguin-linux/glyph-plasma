@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Utilities",
+    "Description": "Barra de capturas del original: región, ventana, pantalla, grabación y temporizador. Usa Spectacle de KDE. Meta+Print.",
+    "Icon": "spectacle",
+    "Id": "org.glyph.shot",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Shot",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

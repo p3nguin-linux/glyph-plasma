@@ -1,0 +1,6 @@
+singleton Glyph 1.0 Glyph.qml
+Num 1.0 Num.qml
+Lb 1.0 Lb.qml
+Exec 1.0 Exec.qml
+QuickPanel 1.0 QuickPanel.qml
+Icon 1.0 Icon.qml
