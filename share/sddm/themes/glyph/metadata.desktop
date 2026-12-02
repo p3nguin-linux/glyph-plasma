@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Glyph
+Description=Glyph: negro, puntos blancos, un solo rojo. Pantalla de inicio de sesion (port del lock del rice de Nebelung-cloud)
+Author=Glyph for Plasma
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=glyph
+Theme-API=2.0

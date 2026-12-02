@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma" }],
+    "Description": "Seis escritorios virtuales y sus atajos: Meta+Ctrl+1..6 para ir, Meta+Alt+1..6 para mover la ventana.",
+    "Id": "glyphdesktops",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Desktops",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "KWin/Script",
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

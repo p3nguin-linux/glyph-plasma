@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(glyph-osd-host LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick)
+find_package(LayerShellQt REQUIRED)
+add_executable(glyph-osd-host main.cpp)
+target_link_libraries(glyph-osd-host PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick LayerShellQt::Interface)
