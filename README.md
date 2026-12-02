@@ -1,78 +1,137 @@
 # Glyph para KDE Plasma 6
 
-Port del rice **glyph-rice** (Hyprland + Quickshell, de Nebelung-cloud) a **KDE Plasma 6 puro**: negro, puntos blancos, un solo rojo.
-Sin Quickshell, sin extensiones de terceros, sin paquetes que instalar. Todo es QML + APIs de Plasma/KDE, y lo que Plasma no trae
-(reloj Doto, anillos, gatito, lanzador, menú de energía) está programado aquí, en código propio.
+Port del rice [glyph-rice](https://github.com/Nebelung-cloud/glyph-rice) (Hyprland + Quickshell) a **KDE Plasma 6**: fondo negro, puntos blancos y un solo rojo.
+
+No usa Quickshell ni extensiones de terceros. Todo es QML y las APIs de Plasma/KDE: reloj Doto, anillos, lanzador, dock, panel de ajustes rápidos, notificaciones, menú de energía, pantalla de bloqueo y pantalla de inicio de sesión.
 
 ## Capturas
 
-| Inicio (Home y Dock) | Login Configurate |
+| Inicio y Dock | Login Configurate |
 |---|---|
 | ![Inicio](screenshots/home.png) | ![Login Configurate](screenshots/login-configurate.png) |
 
-> Si un widget no carga, mira `journalctl --user -b | grep -i glyph` o ejecuta `plasmoidviewer -a org.glyph.home`
-> y abre un issue con el error.
-
-## Instalar (Plasma 6)
+## Instalación
 
 ```sh
 git clone https://github.com/TU_USUARIO/glyph-plasma.git
 cd glyph-plasma
-./install.sh                 # instala y aplica todo
+./install.sh
 ```
 
-Opciones: `--files-only` (solo copia archivos), `--no-layout` (no toca tus paneles), `--no-shortcuts`.
-Antes de aplicar guarda copia de tu configuración en `~/.glyph-backup-<fecha>/`. Si algo no aparece, cierra sesión y entra de nuevo.
-Desinstalar: `./uninstall.sh`.
+El instalador copia todo a `~/.local`, guarda una copia de tu configuración en `~/.glyph-backup-<fecha>/` y aplica el tema, los atajos, el panel y la pantalla de inicio. Si algo no aparece, cierra sesión y vuelve a entrar.
 
-## Qué trae
+Requisitos:
 
-| Original (Quickshell) | En Plasma | Estado |
-|---|---|---|
-| Home: reloj Doto, fecha, saludo, bento | widget **Glyph Home** (calendario, CPU, RAM, gráfica de CPU, sistema, **gatito bailando** con el shader original) | hecho |
-| Fondo: rejilla de puntos + esfera de semitono | plugin de fondo **Glyph** | hecho |
-| Bar: marca, espacios, reloj, bandeja | panel flotante vertical de 64 px: **Glyph Launcher** (marca) + **Glyph Workspaces** (puntos) + **Glyph Clock** + bandeja propia dentro de **Glyph Quick** (teclado, wifi, bluetooth, sonido, avisos, batería, modo de energía) + **Glyph Power**. La bandeja nativa de KDE queda en un panel oculto (arriba a la derecha) solo para avisos y Klipper | hecho |
-| Launcher (apps / run / windows / calc, recientes, A–Z) | **Glyph Launcher**, se abre con Meta | hecho |
-| Power (palabras Doto + anillo de uptime) | **Glyph Power**, Meta+Esc | hecho |
-| Tema oscuro/claro, fuentes | colores `Glyph` / `GlyphLight`, estilo de Plasma `glyph`, tema global, Doto + Space Grotesk + Space Mono | hecho |
-| kitty, paleta ANSI | perfil y esquema de **Konsole** | hecho |
-| Quick (ajustes rápidos: icono de Wi-Fi) | widget **Glyph Quick**, panel propio a la izquierda junto a la barra, Meta+A (Wi-Fi, Bluetooth, mosaicos, volumen, brillo, perfil de energía, modo juego, reproductor, notificaciones). Iconos Nerd Font del original; contraseña de wifi dentro del panel; ajustes de vpn, grabación y night light; volumen/brillo en vivo. Backend en `contents/code/quick.sh`; faltan: auriculares Nothing | hecho |
-| Dock | widget **Glyph Dock**: dock vertical en el borde derecho, con apps abiertas y fijadas (clic derecho = fijar/quitar, arrastrar = reordenar). Solo se esconde con una ventana activa a pantalla completa | hecho |
-| Login Configurate | app **Login Configurate** (menú de aplicaciones o `login-configurate`): estilo 1/2, fondo, puntos, rejilla y esfera del inicio de sesión (SDDM) y de la pantalla de bloqueo, con vista previa y un solo botón *Aplicar cambios* | hecho |
-| Clip | widget **Glyph Clip** (Meta+V): búsqueda, filtros ALL/TEXT/LINKS/CODE, lista numerada, vista previa y colores. Datos de Klipper (no guarda imágenes ni anclados) | hecho |
-| Shot | widget **Glyph Shot** (Meta+Print): barra REGION/WINDOW/SCREEN/RECORD/TIMER; captura con Spectacle | hecho |
-| Avisos nuevos | widget **Glyph Island**: tarjetas arriba al centro, como la isla del original (caen en pastilla, se expanden, 4 s, el ratón encima las mantiene). Sustituye al aviso emergente de Plasma, que va fuera de la bandeja oculta | hecho |
-| Walls | widget **Glyph Walls** (Meta+Z): la pantalla es la vista previa, cinta de miniaturas en puntos, aspectos dots/vivid/mono/color, tamaño de punto y luz. Lee `~/Wallpapers` (se crea sola) y cambia el fondo Glyph con la ola | hecho |
-| Charms (emojis), Cal | se usan las piezas nativas de KDE (selector de emojis, calendario del reloj) con el tema Glyph | nativo |
-| Home: clima, reproductor, auriculares, notificaciones | — | pendiente |
-| Deck (panel de abajo: reloj y luz del día, clima de 5 días, CPU/RAM/GPU, red, reproductor) | widget **Glyph Deck**: sale al acercar el ratón al borde de abajo o con Meta+Space; sensores y red solo corren con el panel abierto | hecho |
-| Prefs, Glyph (bordes OSD), Walls, Buds | — | pendiente |
-| Lock, bordes redondeados de ventanas | KWin no redondea ventanas; la pantalla de bloqueo usa el tema pero no el diseño propio | no posible / pendiente |
-| VPN (Clash Verge), Telegram, Spotify, Hyprland (gaps, grupos, gestos) | no aplican en Plasma | descartado |
+- Plasma 6.
+- `kwriteconfig6` y `qdbus6` (vienen con KDE).
+- `sudo`: solo para el tema de inicio de sesión (SDDM), la pantalla de bloqueo y las dependencias. Sin sudo se omiten.
+- Qt 6 declarative (`qml6`) para el aviso de volumen. Para compilar el aviso sobre juegos a pantalla completa hacen falta además `cmake`, `g++` y `layer-shell-qt`. El instalador los pide con pacman, apt, dnf o zypper si faltan.
+- Opcionales según el widget: `nmcli`, `bluetoothctl`, `wpctl`/`pactl`, `brightnessctl`, `powerprofilesctl`, Spectacle y Klipper.
+
+### Opciones
+
+| Opción | Qué hace |
+|---|---|
+| `--files-only` | Solo copia los archivos, no toca tu configuración ni tus paneles |
+| `--no-layout` | Aplica todo menos el panel y el escritorio |
+| `--no-shortcuts` | Aplica todo menos los atajos |
+| `--no-sddm` | No instala el tema de inicio de sesión |
+| `--no-deps` | No instala dependencias |
+| `--icons` | Descarga Papirus si no está instalado |
+| `--update` | Tras copiar una actualización: reinstala archivos, script de KWin, atajos y reinicia plasmashell |
+| `--remove-sddm` | Quita el tema de inicio de sesión |
+| `--restore-lock` | Restaura la pantalla de bloqueo original de Plasma |
+| `--restore-osd` | Restaura el aviso de volumen original de Plasma |
+
+### Desinstalar
+
+```sh
+./uninstall.sh
+```
+
+Devuelve Breeze como decoración y tema, y deja tu copia de seguridad en `~/.glyph-backup-<fecha>/`.
+
+## Qué incluye
+
+| Componente | Descripción |
+|---|---|
+| **Glyph Home** | Pantalla de inicio: reloj Doto, saludo, calendario, CPU, RAM, gráfica y gatito animado |
+| **Glyph Wallpaper** | Fondo con rejilla de puntos y esfera de semitono |
+| **Glyph Launcher** | Lanzador con apps, ejecutar, ventanas y calculadora. Se abre con `Meta` |
+| **Glyph Workspaces** | Escritorios virtuales como puntos |
+| **Glyph Clock** | Reloj vertical para el panel, con calendario |
+| **Glyph Quick** | Ajustes rápidos: Wi-Fi, Bluetooth, volumen, brillo, perfil de energía, reproductor y notificaciones. `Meta+A` |
+| **Glyph Dock** | Dock vertical en el borde derecho con apps abiertas y fijadas |
+| **Glyph Deck** | Panel inferior con reloj, clima de 5 días, CPU/RAM/GPU, red y reproductor. `Meta+Space` |
+| **Glyph Island** | Notificaciones como tarjetas arriba al centro |
+| **Glyph Clip** | Historial del portapapeles de Klipper con búsqueda y filtros. `Meta+V` |
+| **Glyph Shot** | Barra de capturas: región, ventana, pantalla, grabación y temporizador. `Meta+Print` |
+| **Glyph Walls** | Selector de fondos con vista previa. Lee `~/Wallpapers`. `Meta+Z` |
+| **Glyph Power** | Menú de energía a pantalla completa. `Meta+Esc` |
+| **Login Configurate** | App para cambiar el estilo y el fondo del inicio de sesión y del bloqueo |
+| **Bloqueo y SDDM** | Pantalla de bloqueo y tema de inicio de sesión Glyph, con dos estilos |
+| **Aviso de volumen** | Aviso horizontal abajo, que también se ve sobre juegos a pantalla completa |
+| **Temas** | Colores `Glyph` y `GlyphLight`, estilo de Plasma, decoración de ventanas, Konsole, iconos Papirus-Dark y fuentes Doto, Space Grotesk y Space Mono |
+
+### Dock
+
+Muestra las apps abiertas y las fijadas. Clic derecho en un icono fija o quita, arrastrar reordena y clic medio cierra. Los fijados se guardan en `~/.config/glyph-dock-pins` y sobreviven a las actualizaciones. Con algo abierto o fijado se ve una tira fina de puntos; al acercar el ratón al borde se abre completo. Solo se esconde cuando la ventana activa está en pantalla completa.
+
+### Login Configurate
+
+Se abre desde el menú de aplicaciones o con `login-configurate`. Permite elegir el estilo (1 o 2), el fondo, los puntos, la rejilla y la esfera, con vista previa en vivo. Un solo botón, **Aplicar cambios**, actualiza el inicio de sesión (SDDM) y la pantalla de bloqueo con una sola contraseña de administrador. Si la interfaz moderna no arranca, abre una versión clásica con `kdialog`.
 
 ## Atajos
 
-Se conservan los originales salvo cuando KDE ya los usa. `glyph-shortcuts list` muestra la tabla completa. Cambios:
+Se conservan los del original salvo cuando KDE ya los usa. La tabla completa sale con `glyph-shortcuts list`.
 
-| Acción | Antes | Ahora | Motivo |
-|---|---|---|---|
-| Cerrar ventana | Super+Q | Meta+Shift+Q (y Alt+F4) | Meta+Q es actividades |
-| Navegador | Super+W | Meta+B | Meta+W es Vista general |
-| Terminal | Super+T | Meta+Return (y Ctrl+Alt+T) | Meta+T es mosaicos |
-| Escritorio 1..6 | Super+1..6 | Meta+Ctrl+1..6 | Meta+1..9 activa apps del panel de tareas |
+| Acción | Atajo |
+|---|---|
+| Lanzador | `Meta` |
+| Cerrar ventana | `Meta+Shift+Q` o `Alt+F4` |
+| Navegador | `Meta+B` |
+| Terminal | `Meta+Return` o `Ctrl+Alt+T` |
+| Archivos | `Meta+E` |
+| Pantalla completa | `Meta+F` |
+| Ir al escritorio 1 a 6 | `Meta+Ctrl+1..6` |
+| Mover ventana al escritorio 1 a 6 | `Meta+Alt+1..6` |
+| Ajustes rápidos | `Meta+A` |
+| Portapapeles | `Meta+V` |
+| Capturas | `Meta+Print` |
+| Fondos | `Meta+Z` |
+| Deck | `Meta+Space` |
+| Menú de energía | `Meta+Esc` |
+| Bloquear | `Meta+L` |
+| Mover / redimensionar con el ratón | `Meta` + arrastrar (izquierdo mueve, derecho redimensiona) |
 
-Iguales: Meta (lanzador), Meta+E, Meta+F, Meta+V, Meta+., Meta+L, Meta+A, Meta+I, Meta+Esc, Print, Meta+Shift+S, Alt+Tab,
-Meta+Alt+1..6 (mover ventana), Meta+Ctrl+←/→. Meta+arrastrar mueve (izq.) y redimensiona (der.).
-Los atajos de KDE no se tocan. Verifícalos con tu versión en Ajustes del sistema → Atajos.
+## Solución de problemas
 
-## Mantenimiento y Plasma 7
+- `glyph-doctor`: muestra la versión de Plasma y Qt, qué paquetes de Glyph están instalados y los errores recientes del registro.
+- `bash bin/glyph-fix`: reactiva el tema global, reinicia plasmashell y KWin y lanza un aviso de prueba.
+- `bash bin/glyph-lock`: prueba la pantalla de bloqueo sin bloquear la sesión. Con `real` bloquea de verdad.
+- `plasmoidviewer -a org.glyph.home`: abre un widget suelto para ver sus errores.
+- `journalctl --user -b | grep -i glyph`: errores de la sesión.
 
-Todo el código usa solo módulos de KDE: `org.kde.plasma.plasmoid`, `org.kde.kirigami`, `org.kde.taskmanager`,
-`org.kde.ksysguard.sensors`, `org.kde.plasma.plasma5support` (motor `executable`) y `org.kde.kcmutils`. Si Plasma 7 renombra alguno, el cambio
-se limita a la línea `import` de ese archivo. Los colores salen del esquema de Plasma, así que claro/oscuro se cambia en Ajustes (Glyph / GlyphLight).
-Idioma: textos en inglés como el original; en la configuración de Glyph Home hay opción de español.
+## Estructura
+
+```
+bin/        scripts: atajos, bloqueo, aviso de volumen, Login Configurate, diagnóstico
+share/      widgets, fondo, temas, scripts de KWin, tema SDDM, fuentes e iconos
+tools/      generadores del tema de Plasma y de la decoración de ventanas
+install.sh  instalador
+uninstall.sh
+```
+
+Los iconos Papirus-Dark van comprimidos en `share/icons/Papirus-Dark.tar.xz` y el instalador los extrae en `~/.local/share/icons`.
+
+## Limitaciones
+
+- KWin no redondea las esquinas de las ventanas.
+- Lo propio de Hyprland (gaps, grupos, gestos) y las integraciones con VPN, Telegram y Spotify no aplican en Plasma.
+- Los emojis y el calendario usan las piezas nativas de KDE con el tema Glyph.
 
 ## Créditos y licencia
 
-El diseño, la paleta, los shaders (`dots.frag.qsb`, `wall.frag.qsb`), el gif del gatito y las fuentes son de
-[Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice) (GPL-3.0; fuentes OFL). Este port conserva GPL-3.0. Proyecto de fans, sin relación con Nothing.
+El diseño, la paleta, los shaders (`dots.frag.qsb`, `wall.frag.qsb`), el gif del gatito y las fuentes son de [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice). Los iconos son [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme).
+
+Este port se distribuye bajo GPL-3.0 (fuentes bajo OFL). Proyecto de fans, sin relación con Nothing.
