@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "System Information",
+    "Description": "Deck: panel inferior con reloj, clima, rendimiento, red y música. Sale al acercar el ratón al borde de abajo o con Meta+Space.",
+    "Icon": "view-dashboard",
+    "Id": "org.glyph.deck",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Deck",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

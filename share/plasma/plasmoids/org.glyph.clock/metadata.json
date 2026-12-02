@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma (port del rice de Nebelung-cloud)" }],
+    "Category": "Date and Time",
+    "Description": "Reloj de Glyph para el panel: horas y minutos en Doto que llenan el ancho, día de la semana y fecha, y calendario al pulsar.",
+    "Icon": "preferences-system-time",
+    "Id": "org.glyph.clock",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Clock",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

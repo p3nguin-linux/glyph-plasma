@@ -1,0 +1,5 @@
+singleton Glyph 1.0 Glyph.qml
+Lb 1.0 Lb.qml
+Dm 1.0 Dm.qml
+Exec 1.0 Exec.qml
+DockWindow 1.0 DockWindow.qml

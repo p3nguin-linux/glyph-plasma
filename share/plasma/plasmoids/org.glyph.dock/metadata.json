@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Glyph for Plasma" }],
+    "Category": "Windows and Tasks",
+    "Description": "Dock vertical en el borde derecho: apps abiertas y fijadas (clic derecho), reordenables arrastrando; tira de puntos siempre visible, se abre al acercar el ratón y se esconde solo con un juego a pantalla completa en primer plano.",
+    "Icon": "preferences-system-windows",
+    "Id": "org.glyph.dock",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glyph Dock",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}
